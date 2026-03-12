@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Standard Calculator</title>
+<style>
+    body{
+        font-family: Arial, sans-serif;
+        background:#f3f3f3;
+    }
+
+    h1{
+        text-align:center;
+        margin-top:20px;
+        margin-bottom:20px;
+    }
+
+    .calculator{
+        width:260px;
+        margin:0 auto;
+        background:#d9d9d9;
+        border:2px solid #a6a6a6;
+        padding:12px;
+        box-sizing:border-box;
+    }
+
+    .display{
+        width:100%;
+        height:42px;
+        font-size:28px;
+        text-align:right;
+        padding:5px 8px;
+        margin-bottom:10px;
+        border:1px solid #aaa;
+        background:#f8f8f8;
+        box-sizing:border-box;
+    }
+
+    .buttons{
+        display:grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap:6px;
+    }
+
+    button{
+        height:42px;
+        font-size:18px;
+        border:1px solid #9e9e9e;
+        background:#efefef;
+        cursor:pointer;
+    }
+
+    button:hover{
+        background:#e0e0e0;
+    }
+
+    .clear{
+        grid-column: span 3;
+    }
+</style>
+</head>
+<body>
+
+<h1>Standard Calculator</h1>
+
+<div class="calculator">
+    <input type="text" id="display" class="display" readonly>
+
+    <div class="buttons">
+        <button onclick="pressDigit('7')">7</button>
+        <button onclick="pressDigit('8')">8</button>
+        <button onclick="pressDigit('9')">9</button>
+        <button onclick="setOperator('+')">+</button>
+
+        <button onclick="pressDigit('4')">4</button>
+        <button onclick="pressDigit('5')">5</button>
+        <button onclick="pressDigit('6')">6</button>
+        <button onclick="setOperator('-')">-</button>
+
+        <button onclick="pressDigit('1')">1</button>
+        <button onclick="pressDigit('2')">2</button>
+        <button onclick="pressDigit('3')">3</button>
+        <button onclick="setOperator('*')">*</button>
+
+        <button onclick="showDeveloper()">A</button>
+        <button onclick="pressDigit('0')">0</button>
+        <button onclick="showAppInfo()">B</button>
+        <button onclick="setOperator('/')">/</button>
+
+        <button class="clear" onclick="clearAll()">Clear</button>
+        <button onclick="calculateResult()">=</button>
+    </div>
+</div>
+
+<script>
+    let firstNumber = "";
+    let secondNumber = "";
+    let currentOperator = "";
+    let waitingForSecondNumber = false;
+
+    function pressDigit(num){
+        const display = document.getElementById("display");
+
+        if(waitingForSecondNumber){
+            display.value = num;
+            waitingForSecondNumber = false;
+        } else {
+            display.value += num;
+        }
+    }
+
+    function setOperator(op){
+        const display = document.getElementById("display");
+
+        if(display.value === "") return;
+
+        firstNumber = display.value;
+        currentOperator = op;
+        waitingForSecondNumber = true;
+    }
+
+    function calculateResult(){
+        const display = document.getElementById("display");
+
+        if(firstNumber === "" || currentOperator === "" || display.value === "") return;
+
+        secondNumber = display.value;
+
+        let result = 0;
+
+        if(currentOperator === "+"){
+            result = Number(firstNumber) + Number(secondNumber);
+        } else if(currentOperator === "-"){
+            result = Number(firstNumber) - Number(secondNumber);
+        } else if(currentOperator === "*"){
+            result = Number(firstNumber) * Number(secondNumber);
+        } else if(currentOperator === "/"){
+            if(Number(secondNumber) === 0){
+                display.value = "Error";
+                firstNumber = "";
+                secondNumber = "";
+                currentOperator = "";
+                waitingForSecondNumber = false;
+                return;
+            }
+            result = Number(firstNumber) / Number(secondNumber);
+        }
+
+        display.value = result;
+        firstNumber = result;
+        secondNumber = "";
+        currentOperator = "";
+        waitingForSecondNumber = true;
+    }
+
+    function clearAll(){
+        document.getElementById("display").value = "";
+        firstNumber = "";
+        secondNumber = "";
+        currentOperator = "";
+        waitingForSecondNumber = false;
+    }
+
+    function showDeveloper(){
+        alert("Developer Information\n\nName: Aldwin V. Talo\nAffiliated to: MSUSND\nProgram: MSIT Student");
+    }
+
+    function showAppInfo(){
+        alert("Application Information\n\nActivity 10\nStandard Calculator\nCreated using HTML, CSS, and JavaScript.");
+    }
+</script>
+
+</body>
+</html>
